@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inicio - Login ITM</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <div class="card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Logo-ITM-01.png/1280px-Logo-ITM-01.png"
+             alt="Logo ITM" class="logo">
+        <h1>Login ITM</h1>
+
+        {% if user %}
+            <div class="logged-in">
+                <p class="success">Sesion iniciada correctamente</p>
+                <div class="user-info">
+                    {% if user.picture %}
+                    <img src="{{ user.picture }}" alt="Perfil" class="profile-pic">
+                    {% endif %}
+                    <h2>{{ user.name }}</h2>
+                    <p>{{ user.email }}</p>
+                </div>
+                <a href="/profile" class="button">Ver perfil</a>
+                <a href="/logout" class="button logout">Cerrar sesion</a>
+            </div>
+        {% else %}
+            <div class="logged-out">
+                <p>Bienvenido. Inicia sesion para acceder y actualizar tus datos personales.</p>
+                <a href="/login" class="button">Iniciar sesion</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+</body>
+</html>

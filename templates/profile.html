@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perfil - {{ user.name }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <div class="card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Logo-ITM-01.png/1280px-Logo-ITM-01.png"
+             alt="Logo ITM" class="logo">
+        <h1>Tu Perfil</h1>
+
+        {% if message %}
+        <p class="message {{ message_type }}">{{ message }}</p>
+        {% endif %}
+
+        <div class="profile-details">
+            {% if user.picture %}
+            <img src="{{ user.picture }}" alt="Perfil" class="profile-pic-large">
+            {% endif %}
+
+            <div class="profile-info">
+                <h2>{{ user.name }}</h2>
+                <p class="email">{{ user.email }}</p>
+
+                <div class="profile-data">
+                    <h3>Informacion del perfil</h3>
+                    <dl>
+                        <dt>User ID:</dt>
+                        <dd>{{ user.sub }}</dd>
+
+                        {% if user.nickname %}
+                        <dt>Nickname:</dt>
+                        <dd>{{ user.nickname }}</dd>
+                        {% endif %}
+
+                        {% if user.updated_at %}
+                        <dt>Ultima actualizacion:</dt>
+                        <dd>{{ user.updated_at }}</dd>
+                        {% endif %}
+                    </dl>
+                </div>
+            </div>
+        </div>
+
+        <div class="Formulario">
+            <h1>Modificar datos personales</h1>
+            <p>Actualiza estos datos para guardarlos en user_metadata de Auth0.</p>
+            <form method="POST" action="/actualizar-datos">
+                <label for="tipo_documento">Tipo de documento</label>
+                <input id="tipo_documento" type="text" name="tipo_documento" value="{{ user_metadata.get('tipo_documento', '') }}">
+
+                <label for="numero_documento">Numero de documento</label>
+                <input id="numero_documento" type="text" name="numero_documento" value="{{ user_metadata.get('numero_documento', '') }}">
+
+                <label for="direccion">Direccion</label>
+                <input id="direccion" type="text" name="direccion" value="{{ user_metadata.get('direccion', '') }}">
+
+                <label for="telefono">Telefono</label>
+                <input id="telefono" type="text" name="telefono" value="{{ user_metadata.get('telefono', '') }}">
+
+                <button type="submit">Guardar</button>
+            </form>
+        </div>
+
+        <div class="actions">
+            <a href="/" class="button">🏠</a>
+            <a href="/logout" class="button logout">Cerrar Sesión 🔒</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>
